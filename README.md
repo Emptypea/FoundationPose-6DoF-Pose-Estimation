@@ -4,7 +4,7 @@ Implementation of [FoundationPose (CVPR 2024 Highlight)](https://arxiv.org/abs/2
 
 ## Demo
 
-https://github.com/Emptypea/FoundationPose-6DoF-Pose-Estimation/assets/mustard_demo.mp4
+https://github.com/user-attachments/assets/a33fd28a-6268-4f34-b44f-0ba5e1ce5487
 
 ## What this project demonstrates
 
