@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/a33fd28a-6268-4f34-b44f-0ba5e1ce5487
 ### Screwdriver — Novel Object, Zero-Shot (200 frames)
 > Object not seen during training. No fine-tuning. CAD model only.
 
-*(see Releases → screwdriver_demo.mp4)*
+https://github.com/user-attachments/assets/c31ad183-4c70-4a73-87d7-3f1d93a203b4
 
 ## What this project demonstrates
 
