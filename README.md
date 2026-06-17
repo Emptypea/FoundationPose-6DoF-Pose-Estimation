@@ -19,16 +19,6 @@ https://github.com/user-attachments/assets/a33fd28a-6268-4f34-b44f-0ba5e1ce5487
 - Running on **RTX 3050 Ti (4GB VRAM)** with custom memory optimizations 
 - Full Sim2Real pipeline: simulation testing → real-world deployment
 
-## Novel Object Pipeline (screwdriver)
-
-For novel objects not in any training dataset, a full synthetic data pipeline was built using MuJoCo:
-
-1. **Mesh download + scaling** — sourced from HuggingFace, scaled to real-world size (18cm), centered at origin
-2. **Scene rendering** — MuJoCo EGL headless rendering of 200 frames with object rotating 360°
-3. **Segmentation-based masking** — uses MuJoCo's segmentation renderer for a pixel-perfect object mask, no depth threshold tuning needed
-4. **Depth rendering** — saved as uint16 PNG in millimetres, matching FoundationPose's expected format
-
-> Key insight: depth thresholding breaks every time the camera moves. Segmentation rendering is camera-independent and requires zero re-tuning.
 
 ## Novel Object Pipeline (screwdriver)
 
