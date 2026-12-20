@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/c31ad183-4c70-4a73-87d7-3f1d93a203b4
 - 6-DoF pose estimation and tracking of the YCB mustard bottle through a full robot manipulation sequence
 - Zero-shot generalization — no per-object fine-tuning required, only a CAD model at test time
 - Running on **RTX 3050 Ti (4GB VRAM)** with custom memory optimizations 
-- Full Sim2Real pipeline: simulation testing → real-world deployment
+- Synthetic RGB-D test data for a new object, rendered in MuJoCo (simulation only, not yet tested with a real camera)
 
 
 ## Novel Object Pipeline (screwdriver)
@@ -35,7 +35,7 @@ For novel objects not in any training dataset, a full synthetic data pipeline wa
 
 The official implementation requires 8GB+ VRAM. These changes make it run on 4GB:
 
-1. **Reduced rotation candidates** — `min_n_views=20, inplane_step=90` (from 40/60), reducing candidates from 252 → 168
+1. **Reduced rotation candidates** — `inplane_step` raised from 60° to 90°, reducing candidates from 252 (42 views × 6 rotations) to 168 (42 views × 4 rotations). `min_n_views` is also lowered from 40 to 20, but this has no effect: the view sampler returns 42 views for either value.
 2. **Reduced refiner iterations** — `--est_refine_iter 2 --track_refine_iter 1`
 3. **PyTorch memory config** — `PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:64,garbage_collection_threshold:0.6`
 
@@ -125,4 +125,14 @@ python run_demo.py \
 - GPU: NVIDIA RTX 3050 Ti Laptop (4GB VRAM)
 - RAM: 16GB
 - OS: Ubuntu 22.04
-EOF
+
+## License and attribution
+
+`estimater.py`, `run_demo.py` and `check_env.py` come from [NVlabs/FoundationPose](https://github.com/NVlabs/FoundationPose), © NVIDIA Corporation & affiliates. They are distributed under the NVIDIA license in [LICENSE](LICENSE), which limits use to non-commercial research or evaluation.
+
+Changes to the original files:
+
+- `estimater.py`: `min_n_views` 40 → 20 and `inplane_step` 60 → 90
+- `run_demo.py`: saves each visualization frame to disk instead of opening a display window
+
+`render_screwdriver.py` is my own work.
